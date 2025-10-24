@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Rêveries</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #000000;
+            color: #cccccc;
+            line-height: 1.7;
+            padding: 60px 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: normal;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #999999;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+        }
+
+        .intro {
+            font-size: 15px;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            color: #cccccc;
+        }
+
+        .synopsis-toggle {
+            margin: 40px 0;
+            display: flex;
+            gap: 15px;
+        }
+
+        .synopsis-button {
+            background: transparent;
+            color: #999999;
+            border: 1px solid #333333;
+            padding: 10px 24px;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+        }
+
+        .synopsis-button:hover {
+            color: #ffffff;
+            border-color: #666666;
+        }
+
+        .synopsis, .code-explanation {
+            display: none;
+            margin-top: 40px;
+        }
+
+        .synopsis.visible, .code-explanation.visible {
+            display: block;
+        }
+
+        code {
+            background: #111111;
+            padding: 2px 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #ffffff;
+        }
+
+        pre {
+            background: #111111;
+            padding: 15px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 2px solid #333333;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+        }
+
+        @media (max-width: 768px) {
+            .synopsis-toggle {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .synopsis-button {
+                width: 100%;
+            }
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: normal;
+            margin: 40px 0 20px;
+            color: #ffffff;
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: normal;
+            margin: 30px 0 15px;
+            color: #ffffff;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .credits {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid #222222;
+            font-size: 14px;
+            color: #999999;
+        }
+
+        .credits strong {
+            display: block;
+            color: #ffffff;
+            margin-bottom: 5px;
+            font-weight: normal;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+
+            h3 {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="back-link">← Back</a>
+            <h1>Rêveries</h1>
+        </div>
+
+        <div class="intro">
+            <p>"Rêveries" unveils a captivating series of generative neural paintings by media artist Orkhan Mammadov. Rooted in research inspired by the seminal paper "Texture Synthesis Using Convolutional Neural Networks" by Leon A. Gatys, Alexander S. Ecker, and Matthias Bethge, the project investigates how the latent structures of artificial neural networks can be transformed into generative painting simulations.</p>
+
+            <p>At the core of the series is a custom generative approach that utilizes the feature spaces of convolutional neural networks (CNNs), originally developed for object and pattern recognition. Instead of classifying images, the network is reimagined as a creative engine that synthesizes complex textures by capturing the internal correlations between feature maps across multiple layers. Mammadov's studio demonstrates how textures evolve through the network's hierarchy—gradually distilling the statistical essence of natural images while abstracting away recognizable forms. The algorithm thus becomes both a tool for creative exploration and a window into the deep representational spaces of artificial neural systems.</p>
+        </div>
+
+        <div class="synopsis-toggle">
+            <button class="synopsis-button" id="synopsisBtn" onclick="toggleSynopsis()">Read Full Synopsis</button>
+            <button class="synopsis-button" id="codeBtn" onclick="toggleCodeExplanation()">Explain the Code</button>
+        </div>
+
+        <div class="synopsis" id="synopsis">
+            <h2>Synopsis</h2>
+            <p>An Exploration of AI Aesthetics, Texture Synthesis & Simulation, and the Evolving Dialogues Between Machine and Human Creativity</p>
+
+            <div class="section">
+                <h2>1. Artistic and Conceptual Context</h2>
+
+                <h3>1.1 Core Concept and Inspiration</h3>
+                <p>At the heart of Rêveries lies a fascination with how artificial neural networks—originally designed for tasks such as image classification and pattern recognition—can be repurposed to generate complex, painterly textures. Drawing on early inspirations from Google's DeepDream experiments and subsequent developments in convolutional neural networks (CNNs) & Texture Synthesis Using Convolutional Neural Networks, Orkhan Mammadov's work examines the ways machines "see" and abstract the world.</p>
+
+                <p>This series finds philosophical footing in the concept of dreamscapes: spaces where recognizable forms give way to fluid, evolving patterns. The artist embraces the partial disintegration of representational imagery, allowing intuitive play between human intention and machine processes. In this liminal zone, Rêveries proposes an aesthetic that is neither purely algorithmic nor entirely human—rather, a symbolic collaboration revealing the hidden "mind's eye" of neural networks.</p>
+
+                <h3>1.2 Evolution from first experiment with AI</h3>
+                <p>Rêveries directly returns to Orkhan Media Art Lab's formative venture into AI-driven artwork, which began in 2016. While earlier projects integrated snippets of his custom neural code—such as creating carpet textures—this series marks the first time he fully revisits, refines, and applies his original model with the benefit of today's more advanced knowledge. By circling back to his roots, Mammadov captures a narrative of personal and technological evolution, revealing how both the artist and the medium have matured.</p>
+
+                <h3>1.3 Intended Audience Engagement</h3>
+                <p>Rêveries is intended to function as a contemplative space that invites viewers to question how machines synthesize memory, texture, and form. The aim is to provoke wonder and introspection: What does it mean to "see" in the age of AI? How do we, as human viewers, reconcile the familiarity of natural textures with the uncanny distortions produced by deep learning algorithms? Mammadov hopes audiences will not only ponder the psychological and cultural dimensions of AI but also reflect on art's enduring role in navigating the uncertainties of technological revolutions.</p>
+            </div>
+
+            <div class="section">
+                <h2>2. Creative Process and Technique</h2>
+
+                <h3>2.1 Texture Synthesis</h3>
+                <p>Rêveries's custom texture synthesis software inspired by the seminal paper "Texture Synthesis Using Convolutional Neural Networks" by Leon A. Gatys, Alexander S. Ecker, and Matthias Bethge, the project investigates how the latent structures of artificial neural networks can be transformed into generative painting simulations.</p>
+
+                <p>At the core of the series is a custom generative approach that utilizes the feature spaces of convolutional neural networks (CNNs), originally developed for object and pattern recognition. Instead of classifying images, the network is reimagined as a creative engine that synthesizes complex textures by capturing the internal correlations between feature maps across multiple layers. Mammadov's studio demonstrates how textures evolve through the network's hierarchy—gradually distilling the statistical essence of natural images while abstracting away recognizable forms. The algorithm thus becomes both a tool for creative exploration and a window into the deep representational spaces of artificial neural systems.</p>
+
+                <h3>2.2 Texture Simulation</h3>
+                <p>Building on the synthesized textures generated via CNN feature correlations, Rêveries extends its generative system into dynamic texture simulation—transforming static outputs into living, evolving surfaces. At the center of this process is a feedback loop architecture powered by GLSL shaders, allowing for real-time manipulation of visual material.</p>
+
+                <p>Each iteration begins with a generated source image and its corresponding depth map, from which a vector field is derived. This vector field encodes directionality and flow based on spatial and chromatic cues within the image. Simultaneously, binary and gradient masks are constructed to govern localized blending and displacement behaviors.</p>
+
+                <p>The source image is then displaced along the vector field twice—once with nearest-neighbor interpolation, once with linear. These two variants are fused using the generated mask, yielding an image that oscillates between sharpness and blur, order and fluidity. A secondary mask reintroduces fragments of the original image, seeding recognizable texture into the shifting abstract surface. The result becomes the input for the next frame, re-entering the system to generate new displacement fields and mask structures.</p>
+
+                <p>This perpetual recursion creates a visual ecology: textures flow, fragment, and coalesce in a state of continuous transformation. By offloading the computation to a chain of custom GLSL filters, the system operates at interactive speeds—inviting exhibition viewers to witness the real-time dreaming of the machine.</p>
+            </div>
+        </div>
+
+        <div class="code-explanation" id="codeExplanation">
+            <h2>Technical Implementation</h2>
+
+            <p>Rêveries painting simulation is built entirely with WebGL and JavaScript, creating real-time generative visuals through a multi-pass shader pipeline. The system operates as a continuous feedback loop where each frame becomes the input for the next, creating evolving, organic textures.</p>
+
+            <h3>Core Architecture</h3>
+
+            <p>The rendering system uses four main shader programs:</p>
+
+            <p><strong>1. Map Shader</strong> - Generates displacement fields using 3D Simplex noise</p>
+            <pre><code>// Combines source image, depth map, and time
+vec3 nmap = vec3(uv, depth) * uv_scale + vec3(0.0, 0.0, time);
+float displace_x = ns_simplex(nmap);
+float displace_y = ns_simplex(nmap + offset);</code></pre>
+
+            <p>This shader samples the source image and depth map, then uses 3D Simplex noise to generate a vector field. The depth information adds dimensionality - pixels with different depth values flow at different rates, creating parallax-like effects.</p>
+
+            <p><strong>2. Displace Shader</strong> - Applies the displacement to create the visual effect</p>
+            <pre><code>// Apply displacement twice: hard (pixelated) and soft (smooth)
+vec2 dsp_hard = (map.xy - 0.5) * hard_weight / resolution;
+vec2 dsp_soft = (map.xy - 0.5) * soft_weight / resolution;
+
+// Sample displaced positions
+vec4 displaced_hard = texture2D(image, uv + dsp_hard);
+vec4 displaced_soft = texture2D(image, uv + dsp_soft);
+
+// Blend based on mask
+vec4 result = mix(displaced_hard, displaced_soft, hard_mask);</code></pre>
+
+            <p>The displacement happens in two modes simultaneously - one with nearest-neighbor sampling (creating sharp, crystalline structures) and one with linear interpolation (creating smooth flows). A procedurally generated mask blends between them.</p>
+
+            <p><strong>3. Blur Shader</strong> - Creates softness through radial Gaussian blur</p>
+            <pre><code>// Multi-directional blur sampling
+for (int d = 0; d < Directions; ++d) {
+    float angle = Pi2 * float(d) / float(Directions);
+    vec2 dir = vec2(cos(angle), sin(angle));
+    for (int i = 1; i <= Quality; ++i) {
+        Color += texture2D(tex, uv + dir * radius * offset);
+    }
+}</code></pre>
+
+            <p><strong>4. Blit Shader</strong> - Copies textures with aspect ratio preservation</p>
+
+            <h3>The Feedback Loop</h3>
+
+            <p>The magic happens in the feedback architecture. Each frame:</p>
+
+            <pre><code>function step() {
+    // 1. Generate displacement map from current state
+    draw(mapProgram, fbos.map, {
+        source: fbos.source.attachments[0],
+        depth: fbos.depth.attachments[0],
+        image: fbos.image.attachments[0],  // Previous frame
+        time: time
+    });
+
+    // 2. Apply displacement to create new image
+    draw(displaceProgram, fbos.displace, {
+        map: fbos.map.attachments[0],
+        image: fbos.image.attachments[0]
+    });
+
+    // 3. Copy result back to image buffer (feedback)
+    draw(blitProgram, fbos.image, {
+        tex: fbos.displace.attachments[0]
+    });
+
+    // 4. Display to screen
+    draw(blitProgram, null, {
+        tex: fbos.image.attachments[0]
+    });
+}</code></pre>
+
+            <p>This creates a recursive system: the output of frame N becomes the input for frame N+1. Over time, this feedback causes textures to flow, fragment, and evolve organically.</p>
+
+            <h3>Noise Generation</h3>
+
+            <p>The system uses 3D Simplex noise (an improved version of Perlin noise) directly in the fragment shader. Unlike 2D noise, 3D noise allows time to be the third dimension, creating smooth temporal evolution:</p>
+
+            <pre><code>// Time as the Z-axis creates smooth animation
+vec3 noiseInput = vec3(uv.x * scale, uv.y * scale, time * 0.05);
+float noiseValue = ns_simplex(noiseInput);
+
+// Different offsets create independent noise channels
+float noiseR = ns_simplex(noiseInput + vec3(0.0, 0.0, 0.0));
+float noiseG = ns_simplex(noiseInput + vec3(10.0, 20.0, 30.0));
+float noiseB = ns_simplex(noiseInput + vec3(40.0, 50.0, 60.0));</code></pre>
+
+            <h3>Interactive Elements</h3>
+
+            <p>Mouse interaction is integrated into the displacement map generation. The cursor position creates a localized "reveal" effect:</p>
+
+            <pre><code>// Calculate distance from mouse pointer
+vec2 pointerPos = vec2(pointer.x/res.x, 1.0-pointer.y/res.y);
+float dist = length(pointerPos - uv);
+float influence = 1.0 - smoothstep(0.0, radius, dist);
+
+// Blend original image where cursor is active
+result = mix(displaced, source, influence * pointer.z);</code></pre>
+
+            <h3>Multi-Pass Rendering</h3>
+
+            <p>The system uses five framebuffer objects (FBOs) for off-screen rendering:</p>
+
+            <ul style="margin: 15px 0; padding-left: 20px; color: #cccccc;">
+                <li><code>fbos.source</code> - Stores the original CNN-synthesized texture</li>
+                <li><code>fbos.depth</code> - Stores the depth map (controls displacement intensity)</li>
+                <li><code>fbos.image</code> - Working buffer that holds the current state (feedback)</li>
+                <li><code>fbos.map</code> - Temporary storage for displacement vector fields</li>
+                <li><code>fbos.displace</code> - Holds the displaced result before feedback</li>
+            </ul>
+
+            <p>This multi-buffer approach allows complex effects to be built up through multiple rendering passes, each transforming the image in different ways.</p>
+
+            <h3>Parameter Control</h3>
+
+            <p>All visual parameters are exposed through Tweakpane UI and passed as shader uniforms:</p>
+
+            <pre><code>const params = {
+    image_blur: 8.0,        // Softness of the source
+    uv_scale: 2.0,          // Noise texture density
+    depth_scale: 2.0,       // Depth influence strength
+    hard_weight: 4.0,       // Sharp displacement amount
+    soft_weight: 2.0,       // Smooth displacement amount
+    time_scale: 0.05        // Animation speed
+};</code></pre>
+
+            <p>These parameters are passed to shaders every frame, allowing real-time adjustment of the generative system without recompiling shaders or restarting the program.</p>
+
+            <h3>Performance Optimization</h3>
+
+            <p>The entire pipeline runs at 60 FPS on modern GPUs by:</p>
+
+            <ul style="margin: 15px 0; padding-left: 20px; color: #cccccc;">
+                <li>Using WebGL 1.0 for maximum compatibility</li>
+                <li>Keeping shader code efficient (no dynamic branching in inner loops)</li>
+                <li>Using TWGL library to minimize WebGL boilerplate</li>
+                <li>Rendering to fixed-size buffers (1024x1024 by default)</li>
+                <li>Limiting blur quality to balance speed and visual quality</li>
+            </ul>
+
+            <h3>Key Technologies</h3>
+
+            <p><strong>TWGL.js</strong> - Simplifies WebGL buffer and texture management<br>
+            <strong>Tweakpane</strong> - Provides real-time parameter controls<br>
+            <strong>GLSL ES 1.0</strong> - Fragment and vertex shaders for GPU processing<br>
+            <strong>Simplex Noise</strong> - Procedural noise generation algorithm</p>
+
+            <p>The complete source code is available on GitHub, demonstrating how modern web technologies can create sophisticated real-time generative art entirely in the browser.</p>
+        </div>
+
+        <div class="credits">
+            <strong>Credits</strong>
+            Orkhan Mammadov
+            <br><br>
+            Special thanks to Slava Rybin, Bjorn Staal for contributions to the code.
+        </div>
+    </div>
+
+    <script>
+        function toggleSynopsis() {
+            const synopsis = document.getElementById('synopsis');
+            const button = document.getElementById('synopsisBtn');
+            const codeExplanation = document.getElementById('codeExplanation');
+
+            if (synopsis.classList.contains('visible')) {
+                synopsis.classList.remove('visible');
+                button.textContent = 'Read Full Synopsis';
+                button.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                // Hide code explanation if open
+                codeExplanation.classList.remove('visible');
+                document.getElementById('codeBtn').textContent = 'Explain the Code';
+
+                synopsis.classList.add('visible');
+                button.textContent = 'Hide Synopsis';
+                setTimeout(() => {
+                    synopsis.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            }
+        }
+
+        function toggleCodeExplanation() {
+            const codeExplanation = document.getElementById('codeExplanation');
+            const button = document.getElementById('codeBtn');
+            const synopsis = document.getElementById('synopsis');
+
+            if (codeExplanation.classList.contains('visible')) {
+                codeExplanation.classList.remove('visible');
+                button.textContent = 'Explain the Code';
+                button.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                // Hide synopsis if open
+                synopsis.classList.remove('visible');
+                document.getElementById('synopsisBtn').textContent = 'Read Full Synopsis';
+
+                codeExplanation.classList.add('visible');
+                button.textContent = 'Hide Code Explanation';
+                setTimeout(() => {
+                    codeExplanation.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            }
+        }
+    </script>
+</body>
+</html>
